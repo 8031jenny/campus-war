@@ -1,0 +1,306 @@
+/* ON-GENIUS: a single palette and geometry for both competition rooms. */
+:root {
+  --ui-bronze: #a58c70;
+  --ui-bronze-light: #c4ad91;
+  --ui-bronze-dark: #755b45;
+  --ui-primary: #b29b80;
+  --ui-ink: #eee3d3;
+  --ui-muted: #b8a99a;
+  --ui-red: #b95446;
+  --ui-cut: 8px;
+  --ui-outline-width: 1px;
+  --ui-panel: linear-gradient(140deg, #31251c 0%, #211a15 45%, #171310 100%);
+  --ui-primary-panel: linear-gradient(145deg, #c0a88b 0%, var(--ui-primary) 52%, #94765b 100%);
+  --ui-font: Pretendard, 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', sans-serif;
+  --ui-numerals: Bahnschrift, 'Segoe UI', var(--ui-font);
+  --ui-serif: Georgia, 'Noto Serif KR', Batang, '바탕', serif;
+  --ui-shape: polygon(var(--ui-cut) 0, calc(100% - var(--ui-cut)) 0, 100% var(--ui-cut), 100% calc(100% - var(--ui-cut)), calc(100% - var(--ui-cut)) 100%, var(--ui-cut) 100%, 0 calc(100% - var(--ui-cut)), 0 var(--ui-cut));
+  --ui-frame: linear-gradient(145deg, var(--ui-bronze-light), var(--ui-bronze) 45%, var(--ui-bronze-dark) 73%, var(--ui-bronze));
+}
+
+#app.game-app, #app.lobby-app {
+  font-family: var(--ui-font);
+  color: var(--ui-ink);
+  --hud-ink: var(--ui-ink);
+  --hud-muted: var(--ui-muted);
+  --hud-gold: var(--ui-bronze-light);
+  --hud-line: var(--ui-bronze-dark);
+  --hud-panel: #211a15;
+}
+
+/* The inset surface leaves a crisp metallic outline even on the clipped corners. */
+:is(.hud-status, .hud-player, .hud-utilities>button, .hud-menu, .hud-menu button,
+    .hud-missions, .hud-inventory-card, .hud-stock, .hud-action, .hud-secondary button,
+    .hud-move-pad button, .hud-result-card, .hud-accessible, .hud-accessible-header button,
+    .settlement-skip, .maze-result-reopen, .hud-feedback, .lobby-menu button,
+    .contest-dialog, .contest-player, .contest-actions button, .maze-comparison>div,
+    .contest-personal, .room-code, .room-member, .room-invite, .online-join input,
+    .online-connection) {
+  --frame-fill: var(--ui-panel);
+  --frame-edge: var(--ui-frame);
+  isolation: isolate;
+  position: relative;
+  border: 0 !important;
+  border-radius: 0;
+  background: var(--frame-edge) !important;
+  clip-path: var(--ui-shape);
+  color: var(--ui-ink);
+}
+
+:is(.hud-status, .hud-player, .hud-utilities>button, .hud-menu, .hud-menu button,
+    .hud-missions, .hud-inventory-card, .hud-stock, .hud-action, .hud-secondary button,
+    .hud-move-pad button, .hud-result-card, .hud-accessible, .hud-accessible-header button,
+    .settlement-skip, .maze-result-reopen, .hud-feedback, .lobby-menu button,
+    .contest-dialog, .contest-player, .contest-actions button, .maze-comparison>div,
+    .contest-personal, .room-code, .room-member, .online-connection)::before {
+  content: '';
+  position: absolute;
+  inset: var(--ui-outline-width);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--frame-fill);
+  clip-path: var(--ui-shape);
+}
+
+:is(.hud-overlay button, .lobby-menu button, .contest-actions button, .contest-player):not(:disabled):hover {
+  --frame-edge: var(--ui-bronze-light);
+  --frame-fill: linear-gradient(145deg, #45352a, #211912);
+}
+:is(.hud-overlay button, .lobby-menu button, .contest-actions button, .contest-player):focus-visible {
+  --frame-edge: var(--ui-bronze-light);
+  --ui-outline-width: 2px;
+}
+
+:is(.hud-action.is-primary, .lobby-menu .lobby-primary, .contest-actions .contest-primary, .settlement-skip) {
+  --frame-edge: var(--ui-bronze-light);
+  --frame-fill: var(--ui-primary-panel);
+  color: #251b13 !important;
+}
+
+.contest-actions button:first-child:not(.contest-primary) { color: var(--ui-ink); }
+.hud-action.is-primary .hud-action-icon { color: #352619; }
+.hud-action-icon, .hud-card-cost, .hud-mission-card>strong, .hud-section-label { color: var(--ui-bronze-light); }
+.hud-action.is-primary:not(:disabled):hover, .lobby-menu .lobby-primary:not(:disabled):hover,
+.contest-actions .contest-primary:not(:disabled):hover, .settlement-skip:not(:disabled):hover { --frame-fill: linear-gradient(145deg, #d0b798, #a58b6d); }
+.hud-inventory-card.is-selected { --frame-edge: var(--ui-bronze-light); --ui-outline-width: 2px; --frame-fill: linear-gradient(145deg,#47372b,#251a13); padding: 6px 4px 8px; }
+.hud-overlay .hud-inventory-card.is-selected, .hud-overlay .hud-action.is-primary { border: 0 !important; background: var(--frame-edge) !important; }
+.walls-grid .hud-inventory-card.is-selected { padding: 4px; }
+.hud-stock { position: absolute; --frame-fill: #14100d; font-variant-numeric: tabular-nums; }
+.hud-overlay .hud-stock { position: absolute; min-width: 24px; height: 21px; right: 5px; top: 5px; }
+.hud-feedback.is-invalid { --frame-edge: var(--ui-red); color: #efb0a1; }
+.hud-menu, .hud-accessible { position: absolute; }
+.hud-overlay .hud-menu, .hud-overlay .hud-accessible, .hud-overlay .hud-status, .hud-overlay .hud-missions { position: absolute; }
+#app .online-connection { position: fixed; }
+.online-join input, .room-invite { background: #211912 !important; border: 1px solid var(--ui-bronze) !important; }
+
+/* Identical scale, margin and typography in both games. The title is a special trapezoid. */
+.match-stage {
+  --hud-side: clamp(18px, 2.8vw, 46px);
+  --hud-top: clamp(54px, 7.1vh, 70px);
+  --hud-player-width: clamp(228px, 17.4vw, 292px);
+  --hud-player-height: clamp(40px, 5.3vh, 51px);
+  --hud-status-width: clamp(465px, 40vw, 670px);
+  --hud-status-height: clamp(53px, 6.7vh, 64px);
+}
+.hud-topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(48px, 6.7vh, 63px);
+  background: linear-gradient(#17100cd9 0 13px, transparent 13px);
+  pointer-events: none;
+}
+.hud-topbar::before {
+  content: '';
+  position: absolute;
+  inset: 13px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ui-bronze-dark), var(--ui-bronze-light), var(--ui-bronze-dark));
+}
+.hud-game-title {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: clamp(245px, 21vw, 350px);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 2px 30px 7px;
+  isolation: isolate;
+  background: var(--ui-frame);
+  clip-path: polygon(0 0, 100% 0, 100% 23%, 89% 100%, 11% 100%, 0 23%);
+  text-align: center;
+}
+.hud-game-title::before { content: ''; position: absolute; inset: 0 1px 1px; z-index: -1; background: var(--ui-panel); clip-path: inherit; }
+.hud-game-title span { display: block; font-family: Georgia, serif; font-size: clamp(9px, .73vw, 13px); letter-spacing: .24em; color: var(--ui-bronze-light); line-height: 1.1; }
+.hud-game-title h1 { margin: 0; font-family: var(--ui-serif); font-size: clamp(22px, 2vw, 33px); font-weight: 700; line-height: 1.15; letter-spacing: .055em; white-space: nowrap; }
+.hud-laurel { width: 22px; height: 31px; flex: none; opacity: .8; stroke: var(--ui-bronze); stroke-width: 1.2; fill: var(--ui-bronze); }
+.hud-laurel-right { transform: scaleX(-1); }
+
+.hud-status {
+  position: absolute;
+  top: calc(var(--hud-top) + 8px);
+  width: var(--hud-status-width);
+  height: var(--hud-status-height);
+  min-height: 0;
+  padding: 4px 10px;
+  gap: 0;
+  filter: drop-shadow(0 4px 7px #0006);
+}
+.hud-status>div { flex: 1; padding: 3px 10px; }
+.hud-status .hud-status-actor { flex: 1; justify-content: center; }
+.hud-status-actor strong { font-size: clamp(15px, 1.35vw, 22px); font-weight: 700; font-family: var(--ui-font); }
+.hud-status-actor small { display: none; }
+.hud-status-progress strong { color: var(--ui-ink); font: 600 clamp(22px, 1.9vw, 32px)/1.05 var(--ui-numerals); }
+.hud-status-progress small, .hud-status-clock small { font-size: clamp(10px,.78vw,13px); color: var(--ui-muted); }
+.hud-status-clock strong { color: var(--ui-ink); font: 600 clamp(25px,2.1vw,35px)/1.05 var(--ui-numerals); }
+.hud-status-clock small { display: none; }
+.hud-status>div+div { border-color: var(--ui-bronze-dark); }
+.hud-status-progress em { color: var(--ui-muted); }
+
+.match-stage .hud-players {
+  left: var(--hud-side);
+  top: var(--hud-top);
+  width: var(--hud-player-width);
+  gap: clamp(5px,.8vh,8px);
+  filter: drop-shadow(0 3px 4px #0007);
+}
+.hud-player, .hud-player.is-active {
+  height: var(--hud-player-height);
+  padding: 4px 10px 4px 7px;
+  gap: 6px;
+}
+.hud-player.is-active { --frame-edge: color-mix(in srgb,var(--owner-color) 55%,var(--ui-bronze-light)); --ui-outline-width: 2px; --frame-fill: linear-gradient(145deg,color-mix(in srgb,var(--owner-color) 12%,#28221b),#1a1714); }
+.hud-pin { width: clamp(27px, 2.3vw, 38px); height: clamp(27px, 2.3vw, 38px); }
+.hud-player-id b { font: 700 clamp(16px,1.35vw,23px)/1 var(--ui-numerals); color: var(--ui-ink); }
+.hud-player-id small { font: 500 clamp(10px,.75vw,13px)/1 var(--ui-font); color: var(--ui-muted); }
+.hud-player-metric, .match-orbit .hud-player-metric { gap: 6px; border-left: 1px solid var(--ui-bronze-dark); padding-left: 7px; }
+.hud-player-metric b { font: 600 clamp(15px,1.2vw,20px)/1 var(--ui-numerals); color: var(--ui-ink); }
+.hud-player-metric small { color: var(--ui-muted); }
+.hud-player-state { color: var(--ui-ink); }
+.turn-check { color: var(--ui-bronze-light); border-color: var(--ui-bronze); }
+.turn-check.is-waiting { color: var(--ui-bronze-light); border-color: var(--ui-bronze); }
+
+.hud-utilities { top: var(--hud-top); right: var(--hud-side); gap: 8px; }
+.hud-utilities>button { height: clamp(33px,4.4vh,42px); padding: 5px 13px; font: 600 clamp(12px,1vw,16px) var(--ui-font); }
+.hud-missions { position: absolute; top: calc(var(--hud-top) + 53px); right: var(--hud-side); width: var(--hud-player-width); padding: 14px 12px 9px; filter: drop-shadow(0 4px 6px #0006); }
+.hud-missions .hud-section-label { font-size: clamp(15px,1.35vw,22px); margin: 0 0 6px; color: var(--ui-ink); border-bottom: 1px solid var(--ui-bronze-dark); padding-bottom: 8px; }
+.hud-mission-entry+.hud-mission-entry { border-color: var(--ui-bronze-dark); }
+.hud-mission-card>span { color: var(--ui-ink); font-size: clamp(13px,1.04vw,18px); }
+.hud-mission-card:hover { outline-color: var(--ui-bronze); }
+.hud-inventory { left: var(--hud-side); bottom: clamp(16px,2.8vh,28px); filter: drop-shadow(0 4px 5px #0007); }
+.hud-inventory-grid { gap: 7px; }
+.hud-card-name { color: var(--ui-ink); font-size: clamp(13px,1.1vw,17px); }
+.hud-section-label { font-size: 12px; }
+.walls-grid .hud-card-name { font-size: clamp(13px,1.1vw,17px); }
+.hud-controls { right: var(--hud-side); bottom: clamp(36px,5vh,46px); }
+.hud-action { width: clamp(88px,8.2vw,138px); min-width: 0; min-height: clamp(64px,8.6vh,86px); font: 700 clamp(13px,1.2vw,19px) var(--ui-font); }
+.hud-secondary { position: absolute; top: calc(100% + 3px); right: 0; width: max-content; max-width: 100%; }
+.hud-action:disabled { opacity: .52 !important; }
+.hud-action-icon { font-size: clamp(23px,2vw,31px); }
+.hud-inventory-card { --frame-fill: var(--ui-panel); }
+.hud-result-card { width: min(600px, 86vw); padding: 22px 27px; }
+.hud-result-heading { border-color: var(--ui-bronze); }
+.hud-result-heading h2 { color: var(--ui-ink); font-family: var(--ui-serif); font-size: clamp(20px,2.1vw,32px); }
+.settlement-player,.rank-player { border-bottom-color: var(--ui-bronze-dark); min-height: 38px; }
+.hud-result-card .settlement-player span,.hud-result-card .rank-player span { color: var(--ui-ink); }
+.hud-result .hud-result-card { --frame-fill: linear-gradient(140deg,#32271e,#18130f); }
+.settlement-card { text-align: center; }
+.settlement-card .hud-result-heading { justify-content: center; margin: 10px 0 14px; }
+.settlement-card .settlement-player { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; }
+.settlement-card .settlement-player b { display: flex; justify-content: center; align-items: center; gap: 5px; }
+.settlement-labels { color: var(--ui-ink); background: #a58c7025; }
+.settlement-detail { text-align: left; }
+.settlement-footer { display: flex; margin-top: 12px; align-items: center; justify-content: space-between; gap: 16px; }
+.settlement-footer>div { flex: 1; display: grid; gap: 2px; color: var(--ui-muted); }
+.settlement-footer strong { font: 700 26px var(--ui-numerals); color: var(--ui-ink); }
+.settlement-footer .settlement-skip { margin: 0; min-width: 135px; padding: 10px; }
+.maze-result-card { width: 280px; max-width: min(280px,55vw); padding: 13px 15px; }
+.match-maze .hud-result { top: calc(var(--hud-top) + 53px); right: var(--hud-side); }
+
+/* Lobby and modal panels share the same colour, corner cut and type system. */
+.lobby-menu { width: min(460px,95vw); gap: 12px; }
+.lobby-menu h1 { font-family: Georgia,serif; font-size: clamp(38px,4.6vw,69px); white-space: nowrap; letter-spacing: .01em; color: var(--ui-ink); margin: 0 0 22px; }
+.lobby-menu button { font-family: var(--ui-font); font-size: clamp(14px,1.3vw,20px); min-height: 48px; }
+.lobby-kicker { color: var(--ui-bronze-light); font: 600 13px Georgia,serif; letter-spacing: .23em; }
+.lobby-preview-links a { color: var(--ui-bronze-light); }
+.contest-overlay { background: #0d09065c; backdrop-filter: brightness(.78); }
+#app:has(.contest-overlay) .hud-overlay { visibility: hidden; }
+.contest-dialog { --frame-fill: linear-gradient(145deg,#31261e,#191410); padding: clamp(20px,3.2vw,38px); }
+.contest-dialog h2 { color: var(--ui-ink); font-family: var(--ui-serif); font-size: clamp(25px,3vw,37px); margin: 12px 0 16px; }
+.contest-dialog p { color: var(--ui-muted); }
+.contest-player { --frame-edge: var(--ui-bronze); --frame-fill: var(--ui-panel); min-height: 133px; }
+.contest-player.is-protected { --frame-edge: #8b8277; }
+.contest-player.is-nominated, .contest-player.is-eliminated { --frame-edge: var(--ui-red); --ui-outline-width: 2px; }
+.contest-player.is-eliminated { --frame-fill: #37231d; }
+.contest-player img { width: 52px; height: 52px; }
+.nomination-target { position: absolute; top: 9px; right: 9px; width: 30px; height: 30px; stroke: #c05d4e; fill: none; stroke-width: 2; opacity: 0; }
+.contest-player.is-nominated .nomination-target, .contest-nominate .contest-player:not(:disabled):hover .nomination-target,
+.contest-resolveLast .contest-player:not(:disabled):hover .nomination-target { opacity: 1; }
+.contest-actions button { font: 700 17px var(--ui-font); min-height: 49px; }
+.contest-match-result .contest-dialog { width: min(710px,100%); }
+.maze-comparison>div { --frame-edge: var(--owner-color); --frame-fill: #211913; padding: 20px 12px; }
+.maze-comparison b { display: flex; align-items: center; gap: 6px; }
+.maze-comparison b img { width: 30px; height: 30px; object-fit: contain; }
+.maze-comparison strong { font: 700 clamp(34px,4.2vw,52px)/1.1 var(--ui-serif); }
+.maze-comparison strong small,.maze-comparison span { color: var(--ui-muted); }
+.contest-personal { --frame-edge: var(--ui-bronze); color: var(--ui-ink) !important; font-size: 18px; line-height: 1.6; padding: 16px; }
+.contest-personal.is-eliminated { --frame-edge: var(--ui-red); --frame-fill: #36221c; color: #f0c8b6 !important; }
+
+@media (max-width: 1050px), (max-height: 650px) {
+  .match-stage { --hud-side: 13px; --hud-top: 48px; --hud-player-width: 188px; --hud-player-height: 38px; --hud-status-width: clamp(350px,42vw,465px); --hud-status-height: 49px; }
+  .hud-topbar { height: 45px; }
+  .hud-game-title { width: 235px; gap: 8px; padding-bottom: 5px; }
+  .hud-game-title h1 { font-size: 22px; }
+  .hud-laurel { width: 17px; height: 23px; }
+  .hud-player,.hud-player.is-active { gap: 4px; padding: 3px 7px 3px 5px; }
+  .hud-pin { width: 26px; height: 26px; }
+  .hud-player-id b { font-size: 14px; }
+  .hud-player-metric,.match-orbit .hud-player-metric { gap: 4px; padding-left: 4px; }
+  .hud-player-metric b { font-size: 14px; }
+  .hud-player-metric small { font-size: 9px; }
+  .hud-status-actor strong { font-size: 14px; }
+  .hud-status-progress strong { font-size: 21px; }
+  .hud-status-clock strong { font-size: 23px; }
+  .hud-missions { width: 178px; top: calc(var(--hud-top) + 42px); padding: 8px; }
+  .hud-missions .hud-section-label { font-size: 14px; }
+  .hud-utilities>button { height: 32px; font-size: 11px; padding: 3px 9px; }
+  .hud-action { min-height: 58px; width: 80px; font-size: 12px; }
+  .hud-action-icon { font-size: 21px; }
+  .hud-card-name,.walls-grid .hud-card-name { font-size: 12px; }
+}
+
+@media (max-width: 720px) {
+  .match-stage { --hud-side: 8px; --hud-top: 144px; --hud-player-height: 34px; --hud-status-width: calc(100% - 16px); --hud-status-height: 51px; }
+  .hud-topbar { height: 40px; }
+  .hud-game-title { width: 220px; }
+  .hud-game-title h1 { font-size: 20px; }
+  .hud-status { top: 45px; }
+  .hud-utilities { top: 101px; right: var(--hud-side); }
+  .match-stage .hud-players,.match-maze .hud-players { top: var(--hud-top); width: auto; left: 8px; right: 8px; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+  .hud-player,.hud-player.is-active { padding: 3px 5px; }
+  .hud-player-metric,.match-orbit .hud-player-metric { gap: 3px; border-left: 0; padding-left: 0; }
+  .hud-player-metric b { font-size: 12px; }
+  .hud-player-metric small { font-size: 8px; }
+  .hud-pin { width: 22px; height: 22px; }
+  .hud-player-id b { font-size: 13px; }
+  .hud-missions { top: 221px; left: 8px; right: 8px; width: auto; padding: 5px 7px; }
+  .hud-missions .hud-section-label { font-size: 10px; padding-bottom: 3px; margin-bottom: 3px; }
+  .hud-mission-card>span { font-size: 10px; }
+  .hud-scene { top: 280px; bottom: 165px; }
+  .match-maze .hud-scene { top: 186px; bottom: 205px; }
+  .is-room-overview .hud-scene { top: 186px; bottom: 80px; }
+  .hud-inventory { left: 8px; right: 8px; bottom: 78px; }
+  .hud-controls { right: 8px; left: 8px; bottom: 6px; }
+  .hud-action { min-height: 43px; width: 86px; font-size: 10px; }
+  .hud-action-icon { font-size: 17px; }
+  .hud-card-name,.walls-grid .hud-card-name { font-size: 10px; }
+  .hud-overlay .hud-feedback { position: absolute; }
+  .hud-overlay .hud-stock { min-width: 19px; height: 17px; top: 3px; right: 3px; }
+  .hud-secondary { position: static; }
+  .match-maze .hud-result { top: 186px; right: 8px; }
+  .hud-result-card { padding: 13px 15px; }
+  .lobby-menu h1 { font-size: clamp(32px,9vw,48px); }
+}
